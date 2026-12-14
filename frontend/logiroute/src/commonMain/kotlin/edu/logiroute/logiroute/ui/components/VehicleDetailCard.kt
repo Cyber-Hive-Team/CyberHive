@@ -32,6 +32,7 @@ import edu.logiroute.logiroute.ui.theme.JetBlack
 import edu.logiroute.logiroute.ui.theme.LightGreen
 import edu.logiroute.logiroute.ui.theme.TextPrimary
 import edu.logiroute.logiroute.ui.theme.TextSecondary
+import androidx.compose.ui.graphics.Shape
 import org.example.domain.model.Vehicle
 
 private val CARD_SHAPE = RoundedCornerShape(12.dp)
@@ -40,14 +41,15 @@ private val CARD_SHAPE = RoundedCornerShape(12.dp)
 fun VehicleDetailCard(
     vehicle: Vehicle,
     modifier: Modifier = Modifier,
-    currentLoadKg: Double = 0.0
+    currentLoadKg: Double = 0.0,
+    shape: Shape = CARD_SHAPE
 ) {
     Box(
         modifier = modifier
             .fillMaxWidth()
-            .clip(CARD_SHAPE)
+            .clip(shape)
             .drawBehind { drawRect(color = CharcoalBlue) }
-            .border(width = 1.dp, color = Border, shape = CARD_SHAPE)
+            .border(width = 1.dp, color = Border, shape = shape)
             .padding(16.dp)
     ) {
         Column(
