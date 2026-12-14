@@ -15,6 +15,8 @@ val TextSecondary = Color(0xFFA0A0A0)
 val TextDisabled = Color(0xFF606060)
 
 val ErrorRed = Color(0xFFFFB4AB)
+val OnError = Color(0xFFFFFFFF)
 val WarningAmber = Color(0xFFDBB859)
+val OnWarning = Color(0xFF121921)
 val SuccessGreen = Color(0xFF92DE79)
 val InfoBlue = Color(0xFF2196F3)

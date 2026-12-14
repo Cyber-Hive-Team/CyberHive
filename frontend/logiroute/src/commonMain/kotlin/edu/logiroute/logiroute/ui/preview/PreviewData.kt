@@ -113,7 +113,39 @@ val previewEmptyWarehouse = Warehouse(
     longitude = 36.0
 )
 
-// ── Week 2: Vehicle preview instances ───────────────────────────────────────
+val previewUrgentOnlyWarehouse = Warehouse(
+    id = "WH-010",
+    name = "Urgent Only Hub",
+    regionalZone = RegionalZone.NORTH,
+    latitude = 33.5,
+    longitude = 36.3
+).apply {
+    addPackages(
+        listOf(
+            Package(
+                id = "PKG-100001",
+                weight = 10.0,
+                priority = Priority.URGENT,
+                originWarehouse = previewOriginWarehouse,
+                destinationWarehouse = previewDestinationWarehouse
+            ),
+            Package(
+                id = "PKG-100002",
+                weight = 7.5,
+                priority = Priority.URGENT,
+                originWarehouse = previewOriginWarehouse,
+                destinationWarehouse = previewWestWarehouse
+            ),
+            Package(
+                id = "PKG-100003",
+                weight = 4.0,
+                priority = Priority.URGENT,
+                originWarehouse = previewOriginWarehouse,
+                destinationWarehouse = previewDestinationWarehouse
+            )
+        )
+    )
+}
 
 val previewVehicleSafeLoad = Vehicle(
     id = "TRK-0010",
@@ -136,8 +168,6 @@ val previewVehicleOverloaded = Vehicle(
     currentHub = previewOriginWarehouse
 )
 
-// ── Week 2: Route preview instances ─────────────────────────────────────────
-
 val previewLongNameWarehouseA = Warehouse(
     id = "WH-007",
     name = "Northern International Distribution & Logistics Center",
@@ -154,7 +184,6 @@ val previewLongNameWarehouseB = Warehouse(
     longitude = 34.8
 )
 
-// Short local transit — delay < 60 min
 val previewRouteShortTransit = Route(
     id = "RT-00001",
     distanceKm = 85.0,
@@ -163,7 +192,6 @@ val previewRouteShortTransit = Route(
     destinationWarehouse = previewDestinationWarehouse
 )
 
-// Long cross-country transit — delay > 120 min, long warehouse names
 val previewRouteLongTransit = Route(
     id = "RT-00002",
     distanceKm = 920.0,
@@ -171,3 +199,142 @@ val previewRouteLongTransit = Route(
     originWarehouse = previewLongNameWarehouseA,
     destinationWarehouse = previewLongNameWarehouseB
 )
+
+// ── Week 3: WarehouseOperationalOverview preview data ─────────────────────────
+
+// Warning state: cargo slightly exceeds fleet capacity (< 1000 kg over)
+val previewWarningWarehouse = Warehouse(
+    id = "WH-020",
+    name = "Warning State Hub",
+    regionalZone = RegionalZone.EAST,
+    latitude = 33.5,
+    longitude = 36.3
+).apply {
+    addPackages(
+        listOf(
+            Package(
+                id = "PKG-200001",
+                weight = 600.0,
+                priority = Priority.URGENT,
+                originWarehouse = previewOriginWarehouse,
+                destinationWarehouse = previewDestinationWarehouse
+            ),
+            Package(
+                id = "PKG-200002",
+                weight = 300.0,
+                priority = Priority.STANDARD,
+                originWarehouse = previewOriginWarehouse,
+                destinationWarehouse = previewDestinationWarehouse
+            )
+        )
+    )
+    addVehicles(
+        listOf(
+            Vehicle(
+                id = "TRK-2001",
+                maxCapacityKg = 800.0,
+                costPerKm = 2.0,
+                currentHub = previewOriginWarehouse
+            )
+        )
+    )
+}
+
+// Critical state: cargo heavily exceeds fleet capacity (> 1000 kg over)
+val previewCriticalWarehouse = Warehouse(
+    id = "WH-021",
+    name = "Critical Overload Hub",
+    regionalZone = RegionalZone.WEST,
+    latitude = 33.8,
+    longitude = 35.9
+).apply {
+    addPackages(
+        listOf(
+            Package(
+                id = "PKG-210001",
+                weight = 1500.0,
+                priority = Priority.URGENT,
+                originWarehouse = previewOriginWarehouse,
+                destinationWarehouse = previewDestinationWarehouse
+            ),
+            Package(
+                id = "PKG-210002",
+                weight = 1200.0,
+                priority = Priority.URGENT,
+                originWarehouse = previewOriginWarehouse,
+                destinationWarehouse = previewWestWarehouse
+            ),
+            Package(
+                id = "PKG-210003",
+                weight = 800.0,
+                priority = Priority.STANDARD,
+                originWarehouse = previewOriginWarehouse,
+                destinationWarehouse = previewDestinationWarehouse
+            )
+        )
+    )
+    addVehicles(
+        listOf(
+            Vehicle(
+                id = "TRK-2101",
+                maxCapacityKg = 1000.0,
+                costPerKm = 3.0,
+                currentHub = previewOriginWarehouse
+            )
+        )
+    )
+}
+
+// Empty cargo: no packages, vehicles exist
+val previewEmptyCargoWarehouse = Warehouse(
+    id = "WH-022",
+    name = "Empty Cargo Hub",
+    regionalZone = RegionalZone.CENTRAL,
+    latitude = 34.0,
+    longitude = 36.8
+).apply {
+    addVehicles(
+        listOf(
+            Vehicle(
+                id = "TRK-2201",
+                maxCapacityKg = 5000.0,
+                costPerKm = 2.5,
+                currentHub = previewOriginWarehouse
+            ),
+            Vehicle(
+                id = "TRK-2202",
+                maxCapacityKg = 3000.0,
+                costPerKm = 1.8,
+                currentHub = previewDestinationWarehouse
+            )
+        )
+    )
+}
+
+// Empty fleet: packages exist, no vehicles
+val previewEmptyFleetWarehouse = Warehouse(
+    id = "WH-023",
+    name = "Empty Fleet Hub",
+    regionalZone = RegionalZone.SOUTH,
+    latitude = 32.5,
+    longitude = 36.0
+).apply {
+    addPackages(
+        listOf(
+            Package(
+                id = "PKG-230001",
+                weight = 200.0,
+                priority = Priority.URGENT,
+                originWarehouse = previewOriginWarehouse,
+                destinationWarehouse = previewDestinationWarehouse
+            ),
+            Package(
+                id = "PKG-230002",
+                weight = 150.0,
+                priority = Priority.LOW,
+                originWarehouse = previewOriginWarehouse,
+                destinationWarehouse = previewWestWarehouse
+            )
+        )
+    )
+}
